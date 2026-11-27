@@ -1,3 +1,5 @@
+import { demoApi } from './demo'
+
 export class ApiError extends Error {
   status: number
   constructor(message: string, status: number) {
@@ -10,6 +12,9 @@ export class ApiError extends Error {
 type Options = Omit<RequestInit, 'body'> & { json?: unknown }
 
 export async function api<T>(path: string, options: Options = {}): Promise<T> {
+  if (import.meta.env.VITE_DEMO === 'true') {
+    return demoApi<T>(path, { method: options.method, json: options.json })
+  }
   const { json, headers, ...rest } = options
   const response = await fetch(path, {
     ...rest,

@@ -64,6 +64,7 @@ export function GroupRoomPage({ id }: { id: string }) {
   const [showPromptTranslation, setShowPromptTranslation] = useState(false)
   const [callSheet, setCallSheet] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
+  const preview = import.meta.env.VITE_DEMO === 'true'
 
   // People can join after the room has opened. Keep the member list current
   // while nobody is already ringing, so a new person can be called too.
@@ -290,12 +291,15 @@ export function GroupRoomPage({ id }: { id: string }) {
         <div className="solo-note">
           <Icon name="users" size={17} />
           <p>
-            You’re the only one here so far. Share the code{' '}
-            <strong>{data.group.code}</strong> and someone can join.
+            {preview
+              ? 'This Vercel preview keeps rooms in this browser. Room codes and live audio arrive when the backend is connected.'
+              : <>You’re the only one here so far. Share the code{' '}<strong>{data.group.code}</strong> and someone can join.</>}
           </p>
-          <Button variant="soft" size="sm" onClick={() => void copyCode()}>
-            Copy code
-          </Button>
+          {!preview ? (
+            <Button variant="soft" size="sm" onClick={() => void copyCode()}>
+              Copy code
+            </Button>
+          ) : null}
         </div>
       ) : null}
 

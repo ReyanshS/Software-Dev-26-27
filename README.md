@@ -58,12 +58,14 @@ feature.
 
 ## Run and check
 
+Requires Node.js 22.12 or newer.
+
 ```sh
-bun install
-bun run dev      # Vite prints the loopback URL; usually 127.0.0.1:5173
-bun test
-bun run typecheck
-bun run build
+npm install
+npm run dev      # Vite prints the loopback URL; usually 127.0.0.1:5173
+npm test
+npm run typecheck
+npm run build
 ```
 
 On a loopback origin with no auth configuration, Grasp uses one clearly labelled
@@ -109,6 +111,8 @@ supports.
 - `src/worker/ai.ts` — OpenAI-compatible adapter for the optional solo partner.
 - `src/client/` — React 19 SPA with a tiny History API router, shared UI kit,
   warm terracotta stylesheet, voice dock and call surfaces.
+- `src/client/demo.ts` — browser-local Vercel preview data, isolated behind
+  `VITE_DEMO`; the Cloudflare worker remains the real backend.
 
 Every query is bound and scoped by the authenticated `sub`. Rooms are readable
 only by members, calls are readable only by their participants, and every
@@ -118,6 +122,23 @@ mutation is checked for same-origin. Profile data is returned with
 The call signaling is intentionally modest: D1 polling plus WebRTC. It is small
 enough to run on Sites without another service, but it is not a replacement for
 a dedicated realtime/TURN stack at larger scale.
+
+## Vercel preview
+
+The repository includes a static Vercel target for showing the interface before
+the backend is connected:
+
+```sh
+npm run build:vercel   # plain Vite build in dist-vercel
+npm run preview:vercel # serve that build locally
+```
+
+`vercel.json` uses that build and serves the SPA from `dist-vercel`. The
+Vercel build runs in **preview mode** (`VITE_DEMO=true` in `.env.vercel`):
+profile, words, scenes, phrases, progress and room creation are stored in the
+browser's localStorage. There is no server, database, sign-in or live audio
+call signaling in this mode, so data belongs to one browser. Replace the demo
+API in `src/client/demo.ts` with the hosted backend when it is ready.
 
 ## Publishing with Freebuff Sites
 

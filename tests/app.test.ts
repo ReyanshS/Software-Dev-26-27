@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, test } from 'vitest'
 import { Miniflare } from 'miniflare'
 import { SCENARIOS } from '../src/shared/content'
 import { createApp } from '../src/worker/app'
