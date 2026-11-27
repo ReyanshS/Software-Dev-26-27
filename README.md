@@ -59,7 +59,8 @@ Vercel deployment does **not** use that server; it builds only the static client
 The repository includes a ready-to-use Vercel configuration.
 
 1. Push the repository to GitHub.
-2. Import the repository in Vercel.
+2. Import the repository in Vercel. Leave the project root at the repository
+   root; do not select a subfolder.
 3. Choose **Vite** as the framework preset if Vercel asks. The checked-in
    `vercel.json` controls the real build.
 4. Deploy. No environment variables or database are required for this preview.
@@ -69,9 +70,9 @@ If you set the project up manually, use:
 - **Build command:** `npm run build:vercel`
 - **Output directory:** `dist-vercel`
 
-The build runs with `VITE_DEMO=true` from `.env.vercel`, a public non-secret
-build flag. `vercel.json` also rewrites client-side routes such as `/practice`
-and `/groups` back to `index.html`.
+The Vercel build always uses `VITE_DEMO=true`; the checked-in `.env.vercel` is a
+public non-secret copy of that flag for local preview builds. `vercel.json` also
+rewrites client-side routes such as `/practice` and `/groups` back to `index.html`.
 
 Pushing to the connected branch will trigger a new Vercel deployment.
 
