@@ -5,6 +5,7 @@
   "type": "module",
   "packageManager": "npm@11.20.0",
   "scripts": {
+    "start": "vite --host 127.0.0.1",
     "dev": "vite --host 127.0.0.1",
     "build": "vite build && node scripts/postbuild.mjs",
     "build:vercel": "vite build --mode vercel --config vite.vercel.config.ts",
